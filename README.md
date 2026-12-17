@@ -3,7 +3,7 @@
 > 基於 NotebookLM「森林經營管理相關法規」之互動式教材  
 > 整合大學林業科系講義、正式課本文章、NotebookLM 產生之簡報投影片、互動題庫，以及科普文章。
 
-🌐 **線上瀏覽**：https://cct7366488-collab.github.io/forest-law-knowledge-web/
+🌐 **線上瀏覽**：https://cct7366488-collab.github.io/forestry-policy-knowledge/
 
 ---
 
@@ -41,22 +41,20 @@
 
 ```
 .
-├── website/                          # 互動式網站（GitHub Pages 入口）
-│   ├── index.html                    # 首頁
-│   ├── unit-01.html ~ unit-10.html   # 10 個單元頁
-│   ├── reader.html                   # Markdown 閱讀器（含列印/存為 PDF）
-│   ├── case-analysis.html            # 案例分析器
-│   └── assets/
-│       ├── css/                      # 樣式表
-│       ├── js/                       # 互動腳本（含畫筆、筆記、題庫）
-│       ├── slides/                   # NotebookLM 簡報（PDF/PPTX）
-│       ├── videos/                   # AI 影片簡介（MP4）
-│       └── resources/                # Markdown 來源檔（完整題庫 JSON 已移除，改 Firestore 教師專屬）
-├── 00_法規清單與架構.md                  # 34 部法規清單
-├── 01_講義_林業政策與相關法規_完整版.md       # 完整講義（10 單元）
-├── 02_課本文章_林業政策與相關法規_完整版.md    # 完整課本（10 單元）
-│  （03_題庫.json 完整題庫已自 repo 移除 → Firestore forest-law_quiz 教師專屬）
-└── 04_科普文章_森林法規入門.md            # 白話版科普文章
+├── index.html                        # 首頁（GitHub Pages 入口）
+├── unit-01.html ~ unit-10.html       # 10 個單元頁
+├── reader.html                       # Markdown 閱讀器（含列印/存為 PDF）
+├── case-analysis.html                # 案例分析器
+├── admin.html                        # 教師後臺（Firebase Auth）
+├── firebase/firestore.rules          # Firestore 規則（forest-law_* 命名空間）
+└── assets/
+    ├── css/                          # 樣式表
+    ├── js/                           # 互動腳本（含畫筆、筆記、題庫）
+    ├── data/                         # 法規知識資料
+    ├── slides/                       # NotebookLM 簡報（PDF/PPTX）
+    ├── videos/                       # AI 影片簡介（MP4）
+    └── resources/                    # Markdown 來源檔：00 法規清單、01 講義、02 課本、04 科普
+                                      # （03_題庫.json 完整題庫已移除 → Firestore forest-law_quiz 教師專屬）
 ```
 
 ---
@@ -64,12 +62,12 @@
 ## 使用方式
 
 ### 線上瀏覽
-直接訪問 GitHub Pages：https://cct7366488-collab.github.io/forest-law-knowledge-web/
+直接訪問 GitHub Pages：https://cct7366488-collab.github.io/forestry-policy-knowledge/
 
 ### 本地執行
 ```bash
-git clone https://github.com/cct7366488-collab/forest-law-knowledge-web.git
-cd forest-law-knowledge-web/website
+git clone https://github.com/cct7366488-collab/forestry-policy-knowledge.git
+cd forestry-policy-knowledge
 # 用任何靜態檔伺服器執行，例如：
 python -m http.server 8000
 # 然後在瀏覽器打開 http://localhost:8000
@@ -83,7 +81,7 @@ python -m http.server 8000
 
 ### 後臺入口
 
-- 網址：`/admin.html`（線上：https://cct7366488-collab.github.io/forest-law-knowledge-web/admin.html ）
+- 網址：`/admin.html`（線上：https://cct7366488-collab.github.io/forestry-policy-knowledge/admin.html ）
 - 登入：以授權 Google 帳號點「以 Google 登入」。
 - 角色：
   - **Owner**：`cct7366488@gmail.com`（信任根，硬編碼於 Firestore Rules）。可管理影片、申論要點、**教師白名單**。
