@@ -32,3 +32,8 @@ firebase-debug.log
 # 完整題庫（含解答）改為 Firestore 教師專屬，永不再進公開 repo
 03_題庫.json
 assets/resources/03_題庫.json
+
+# 本機工作檔（交接檔與暫存不上公開 repo；GitHub Pages 會公開 repo 內所有檔案）
+_local/
+AGENTS.md
+handoff.md
