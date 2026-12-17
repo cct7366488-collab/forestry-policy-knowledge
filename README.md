@@ -3,6 +3,8 @@
 > 基於 NotebookLM「森林經營管理相關法規」之互動式教材  
 > 整合大學林業科系講義、正式課本文章、NotebookLM 產生之簡報投影片、互動題庫，以及科普文章。
 
+115年12月18日確認法規問題校訂範圍、官方依據與保留事項，見[校訂紀錄](docs/law-corrections-20261218.md)。單元3簡報已換為法規校訂版；其餘影片尚未重製。
+
 🌐 **線上瀏覽**：https://cct7366488-collab.github.io/forestry-policy-knowledge/
 
 ---
@@ -55,6 +57,8 @@
     ├── videos/                       # AI 影片簡介（MP4）
     └── resources/                    # Markdown 來源檔：00 法規清單、01 講義、02 課本、04 科普
                                       # （03_題庫.json 完整題庫已移除 → Firestore forest-law_quiz 教師專屬）
+
+另有 `docs/` 存放法規校訂紀錄；`scripts/` 提供講義／課本同步、單元3簡報重建及題庫校訂驗證。`assets/data/quiz-corrections.json` 僅存9題已公開題目的確認修正，並非完整教師題庫。
 ```
 
 ---

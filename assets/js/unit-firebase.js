@@ -51,12 +51,26 @@
     var box = document.getElementById('fl-quiz');
     if (!uid || !box || !window.fbDb) return Promise.resolve();
     box.innerHTML = '<p style="color:#888;">⏳ 載入練習題…</p>';
-    return window.fbDb.collection(FL_COL_QUIZ_PUBLIC).doc(uid).get().then(function (s) {
+    return Promise.all([
+      window.fbDb.collection(FL_COL_QUIZ_PUBLIC).doc(uid).get(),
+      fetch('assets/data/quiz-corrections.json?v=20261218').then(function (r) {
+        if (!r.ok) throw new Error('題目校訂資料讀取失敗');
+        return r.json();
+      })
+    ]).then(function (results) {
+      var s = results[0];
+      var corrections = results[1].questions || {};
       if (!s.exists) {
         box.innerHTML = '<p style="color:#888;">本單元練習題尚未發佈,請稍後再回來。</p>';
         return;
       }
-      var d = s.data() || {};
+      var d = Object.assign({}, s.data() || {});
+      // Only explicitly reviewed fields of already-public questions are overridden.
+      ['mcq', 'essay'].forEach(function (kind) {
+        d[kind] = (d[kind] || []).map(function (q) {
+          return Object.assign({}, q, corrections[q.id] || {});
+        });
+      });
       var html = '';
       (d.mcq || []).forEach(function (q, i) {
         var qid = 'flq-' + esc(q.id || (uid + '-m' + i));
@@ -80,7 +94,8 @@
           '<textarea placeholder="請在此輸入你的答案…" ' +
           'style="width:100%;min-height:100px;padding:10px;border:1px solid #ccc;' +
           'border-radius:4px;font-family:inherit;"></textarea>' +
-          '<div class="fl-essay-slot"></div>' +
+          '<div class="fl-essay-slot" data-revised="' +
+          (corrections[e.id] ? 'true' : 'false') + '"></div>' +
           '</div>';
       });
       box.innerHTML = html || '<p style="color:#888;">本單元尚無題目。</p>';
@@ -108,6 +123,10 @@
       var blocks = (s.data() && s.data().blocks) || [];
       blocks.forEach(function (b, i) {
         if (i >= slots.length) return;
+        if (slots[i].dataset.revised === 'true') {
+          slots[i].textContent = '本題已校訂，教師參考要點待同步複核。';
+          return;
+        }
         var pts = (b.points || []).map(function (p) {
           return '<li>' + esc(p) + '</li>';
         }).join('');
