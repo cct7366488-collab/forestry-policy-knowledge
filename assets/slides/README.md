@@ -1,54 +1,30 @@
 # 教學簡報目錄
 
-本目錄預留放置 NotebookLM 產生的 10 份 pptx 檔案。
+本目錄放置 NotebookLM 產製之 10 單元教學簡報（PDF，黑板粉筆風格），供單元頁「📊 簡報」分頁線上翻頁播放與下載。
 
-## ⏳ 目前狀態
-
-**NotebookLM 認證過期**,待執行 `nlm login` 後由 Claude 自動產生。
-
-## 📋 檔案命名規則
+## 一、檔案清單
 
 ```
-unit-01.pptx  - 單元 1 森林法制總論
-unit-02.pptx  - 單元 2 森林法與施行細則
-unit-03.pptx  - 單元 3 保安林制度
-unit-04.pptx  - 單元 4 林產物處分與伐採查驗
-unit-05.pptx  - 單元 5 獎勵造林 2.0
-unit-06.pptx  - 單元 6 林下經濟
-unit-07.pptx  - 單元 7 森林遊樂與自然保護
-unit-08.pptx  - 單元 8 森林與土地利用管制
-unit-09.pptx  - 單元 9 原住民族林業權益
-unit-10.pptx  - 單元 10 氣候變遷與森林碳匯
+unit-01.pdf  - 單元 1 森林法制總論
+unit-02.pdf  - 單元 2 森林法與施行細則
+unit-03.pdf  - 單元 3 保安林制度
+unit-04.pdf  - 單元 4 林產物處分與伐採查驗
+unit-05.pdf  - 單元 5 獎勵造林 2.0
+unit-06.pdf  - 單元 6 林下經濟
+unit-07.pdf  - 單元 7 森林遊樂與自然保護
+unit-08.pdf  - 單元 8 森林與土地利用管制
+unit-09.pdf  - 單元 9 原住民族林業權益
+unit-10.pdf  - 單元 10 氣候變遷與森林碳匯
 ```
 
-## 🔧 NotebookLM 自動產生流程(認證恢復後)
+## 二、說明
 
-1. **建立新筆記本**:`notebook_create("林業政策教學簡報專用")`
-2. **上傳講義**:`source_add(source_type="file", file_path="01_講義_林業政策與相關法規_完整版.md")`
-3. **為每單元產生簡報**(共 10 次):
-   ```
-   studio_create(
-     notebook_id="...",
-     artifact_type="slide_deck",
-     slide_format="detailed_deck",
-     source_ids=[...],
-     custom_prompt="""
-     以「黑板 + 白粉筆」視覺風格,為單元 X『<單元標題>』產生教學投影片。
-     要求:
-     1. 深綠色背景模擬黑板,白色字模擬粉筆
-     2. 每張投影片聚焦一個觀念,避免文字過多
-     3. 專有名詞(如『貴重木』、『保安林』、『疏伐』等)附示意圖
-     4. 最後一張投影片預留「教學影片」位,顯示「此處將嵌入 YouTube 影片」
-     5. 內容需與《01_講義_林業政策與相關法規_完整版.md》中的單元 X 完全一致
-     """,
-     confirm=True
-   )
-   ```
-4. **下載 pptx**:`download_artifact(artifact_type="slide_deck", output_path="website/assets/slides/unit-01.pptx", slide_deck_format="pptx")`
+（一）網頁播放由 `assets/js/slides.js` 讀取 `assets/slides/unit-XX.pdf`。
 
-## 🎨 黑板白粉筆風格參考
+（二）目前僅提供 PDF。PPTX 下載鈕已於 2026-12-17 移除（原連結無對應檔案）；日後若補 PPTX，需同步放入本目錄並於各單元頁加回下載鈕。
 
-- 背景色:深綠 `#1e3a2f`
-- 文字色:粉筆白 `#f4f1de`
-- 強調色:粉筆黃 `#e9c46a`
-- 字體:手寫風(Noto Sans TC、IBM Plex Sans 等)
+（三）NotebookLM 筆記本與各單元 artifact ID 記於 `assets/data/_artifact-ids.json`。
+
+## 三、視覺風格（全 10 單元一致）
+
+深綠色黑板背景、白色粉筆字跡、標題以金黃色粉筆強調；全程使用臺灣繁體中文。
