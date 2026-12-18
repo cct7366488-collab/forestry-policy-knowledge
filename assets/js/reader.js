@@ -148,6 +148,9 @@
         if (/^https?:\/\//i.test(href)) {
           a.setAttribute('target', '_blank');
           a.setAttribute('rel', 'noopener noreferrer');
+        } else if (href && !/^(?:[a-z]+:|\/\/|#)/i.test(href)) {
+          // Markdown relative links are relative to the source file, not reader.html.
+          a.href = new URL(href, new URL(src, location.href)).href;
         }
       });
 

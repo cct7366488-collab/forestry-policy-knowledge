@@ -22,4 +22,7 @@ def main():
         if i==3:
             text=text.replace('✅ 簡報已由 NotebookLM 產製完成 — 可在下方直接翻頁播放','✅ 保安林制度法規校訂版（2026-12-18）— 11頁，可翻頁播放')
         file.write_text(text,encoding='utf-8')
+    # Keep the shared version notice and media scope in sync after content rendering.
+    import runpy
+    runpy.run_path(str(ROOT/'scripts/sync-update-notices.py'),run_name='__main__')
 if __name__=='__main__':main()

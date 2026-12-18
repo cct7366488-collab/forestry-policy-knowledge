@@ -5,6 +5,8 @@
 
 115年12月18日確認法規問題校訂範圍、官方依據與保留事項，見[校訂紀錄](docs/law-corrections-20261218.md)。單元3簡報已換為法規校訂版；其餘影片尚未重製。
 
+本輪v1.2補正D15、D17、D08、D19；讀者可由首頁、各單元、閱讀器與案例頁的日期提示進入[網站更新紀錄](updates.html)，分辨初版、教材校訂、官方法規與NotebookLM素材日期。這是教材編修，未更新NotebookLM筆記本或重製原版媒體。
+
 🌐 **線上瀏覽**：https://cct7366488-collab.github.io/forestry-policy-knowledge/
 
 ---
@@ -47,6 +49,7 @@
 ├── unit-01.html ~ unit-10.html       # 10 個單元頁
 ├── reader.html                       # Markdown 閱讀器（含列印/存為 PDF）
 ├── case-analysis.html                # 案例分析器
+├── updates.html                      # 教材更新紀錄與素材版本說明
 ├── admin.html                        # 教師後臺（Firebase Auth）
 ├── firebase/firestore.rules          # Firestore 規則（forest-law_* 命名空間）
 └── assets/
@@ -57,9 +60,9 @@
     ├── videos/                       # AI 影片簡介（MP4）
     └── resources/                    # Markdown 來源檔：00 法規清單、01 講義、02 課本、04 科普
                                       # （03_題庫.json 完整題庫已移除 → Firestore forest-law_quiz 教師專屬）
-
-另有 `docs/` 存放法規校訂紀錄；`scripts/` 提供講義／課本同步、單元3簡報重建及題庫校訂驗證。`assets/data/quiz-corrections.json` 僅存9題已公開題目的確認修正，並非完整教師題庫。
 ```
+
+另有 `updates.html` 顯示更新內容與素材版本，資料來自 `assets/data/site-updates.json`；`docs/` 存放法規校訂依據；`scripts/` 提供講義／課本同步、日期提示產製、單元3簡報重建及題庫驗證。`assets/data/quiz-corrections.json` 僅存12題已公開題目的確認修正，並非完整教師題庫。執行 `python scripts/sync-unit-resources.py` 會一併同步日期提示與更新頁；不會修改法規或媒體原始日期。
 
 ---
 

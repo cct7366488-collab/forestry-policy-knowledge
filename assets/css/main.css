@@ -1397,3 +1397,16 @@ body[data-mode="student"] .essay-points {
   }
   .notes-save-dialog .nsd-title { font-size: 17px; }
 }
+
+/* 教材校訂日期與更新範圍 */
+.update-notice { margin: 0 0 20px; padding: 14px 18px; border-left: 4px solid #496f48; border-radius: 6px; background: #eef4ec; color: #29442e; line-height: 1.8; }
+.update-notice strong, .update-notice span { display: block; }
+.update-notice a, .updates-main a, .media-version a { color: #285c3b; text-decoration: underline; text-underline-offset: 3px; }
+.updates-main { max-width: 1060px; margin: 96px auto 32px; padding: 0 22px; line-height: 1.9; }
+.updates-topbar .site-title a { color: #fff; }
+.update-card { margin: 24px 0; padding: 22px; border: 1px solid #d6dfd0; border-radius: 10px; background: #fff; }
+.update-card h2 { font-size: 1.2rem; margin-bottom: 12px; }
+.media-version { padding: 12px 16px; margin-bottom: 16px; background: #fff6dd; border-radius: 6px; color: #604a1c; line-height: 1.8; }
+.update-table-wrap { overflow-x: auto; }
+.update-table-wrap table { min-width: 480px; }
+@media (max-width: 600px) { .update-card { padding: 16px; } .updates-main { margin: 96px auto 20px; padding: 0 14px; } }
