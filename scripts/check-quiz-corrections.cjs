@@ -43,8 +43,11 @@ async function render(unit, fail = false, teacher = false) {
   return { html: box.innerHTML, slots, ordinarySlot };
 }
 (async () => {
-  assert.equal(Object.keys(corrections.questions).length, 9);
-  for (const unit of [1, 2, 3, 4, 6, 8]) {
+  assert.equal(Object.keys(corrections.questions).length, 12);
+  assert.equal(corrections.questions.u5q1.answer, 'D');
+  assert.equal(corrections.questions.u5q1.options[3], 'D. 114年8月18日');
+  assert.equal(corrections.questions.u6q2, undefined, '待釐清題不套用修正');
+  for (const unit of [1, 2, 3, 4, 5, 6, 8]) {
     const { html } = await render(unit);
     for (const [id, patch] of Object.entries(corrections.questions)) {
       if (!id.startsWith('u' + unit)) continue;
@@ -64,5 +67,5 @@ async function render(unit, fail = false, teacher = false) {
   assert(teacher.slots[0].textContent.includes('待同步複核'));
   assert(!teacher.slots[0].innerHTML.includes('尚未校訂'));
   assert(teacher.ordinarySlot.innerHTML.includes('尚未校訂的教師要點'));
-  console.log('PASS: 9題修正、未審題保留、載入失敗不呈現舊題、教師新舊題隔離、原始資料不變');
+  console.log('PASS: 12題修正、造林日期與答案一致、待釐清題保留、載入失敗不呈現舊題、教師新舊題隔離、原始資料不變');
 })().catch(e => { console.error(e); process.exitCode = 1; });

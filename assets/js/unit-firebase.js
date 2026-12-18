@@ -53,7 +53,7 @@
     box.innerHTML = '<p style="color:#888;">⏳ 載入練習題…</p>';
     return Promise.all([
       window.fbDb.collection(FL_COL_QUIZ_PUBLIC).doc(uid).get(),
-      fetch('assets/data/quiz-corrections.json?v=20261218').then(function (r) {
+      fetch('assets/data/quiz-corrections.json?v=20261218b').then(function (r) {
         if (!r.ok) throw new Error('題目校訂資料讀取失敗');
         return r.json();
       })
